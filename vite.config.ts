@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite-plus'
 
+// Each entry is a build of its own, so that no file needs another one
+const entry = process.env.entry ?? 'Mimeish'
+
 export default defineConfig({
   fmt: {
     semi: false,
@@ -25,18 +28,16 @@ export default defineConfig({
     },
   },
   build: {
+    emptyOutDir: false,
     // The browsers that 0.0.5 was built for
     target: ['es2020', 'chrome87', 'edge88', 'firefox78', 'safari14'],
     rolldownOptions: {
       output: { minify: true },
     },
     lib: {
-      entry: {
-        mimeish: './src/Mimeish.ts',
-        registry: './src/registry.ts',
-      },
+      entry: { [entry]: `./src/${entry}.ts` },
       formats: ['es'],
-      fileName: (_format, name) => `${name}.js`,
+      fileName: (_format, name) => `${name.toLowerCase()}.js`,
     },
   },
 })

@@ -9,7 +9,7 @@
  * Run via: bun run data:update
  */
 import { createHash } from 'node:crypto'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import {
   FIELDS_FILE,
@@ -85,11 +85,12 @@ writeFileSync(FIELDS_FILE, `${JSON.stringify(sorted, null, 2)}\n`)
 run('bun', 'add', '--dev', '--exact', 'mime-db@latest')
 const mimeDb = await import('mime-db/package.json')
 const hash = (text: string) => createHash('sha256').update(text).digest('hex')
+const before = JSON.parse(readFileSync(SOURCES_FILE, 'utf8'))
 const sources = {
+  ...before,
   iana: {
     url: `${BASE}media-types.xml`,
     updated: registryDate(xml),
-    retrieved: new Date().toISOString().slice(0, 10),
     sha256: hash(xml),
   },
   'mime-db': { version: mimeDb.version },

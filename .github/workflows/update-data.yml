@@ -1,0 +1,167 @@
+name: Update the MIME data
+
+# Once a month: get the newest data and open or update one pull request, only
+# when the data of the library changed. A person merges it.
+#
+# GitHub starts no checks for a pull request that its own token opens. The last
+# step asks for them by name, which is allowed and needs no stored secret. Such
+# checks do not show on the pull request, so the step puts their result there.
+#
+# The actions are pinned to a commit, because the second job can write.
+
+on:
+  schedule:
+    - cron: '17 5 3 * *'
+  workflow_dispatch:
+  # Try the first job when this file changes. The second one does not run then
+  pull_request:
+    paths: ['.github/workflows/update-data.yml']
+
+permissions: {}
+
+concurrency:
+  group: update-data-${{ github.event_name }}
+
+env:
+  BRANCH: automation/mime-data
+
+jobs:
+  # Runs packages from npm and reads pages from IANA, so it cannot write
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.summary.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Get the newest data
+        run: bun run data:update
+
+      - name: Update the list of answers that differ from 0.0.5
+        # When an answer is lost this fails, and so do the checks of the pull
+        # request. That is the place to see it
+        continue-on-error: true
+        run: bun run test:changes
+
+      - name: Sum up what changed
+        id: summary
+        run: |
+          mkdir update
+          bun ./scripts/summarize-update.ts > update/summary.md
+          git add --all -- . ':!update'
+          git diff --cached --binary > update/data.patch
+          if [ -s update/summary.md ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            cat update/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No change in the data.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Keep the update for the next job
+        if: steps.summary.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: update
+          path: update
+          retention-days: 7
+
+  # Runs nothing but git and gh
+  pull-request:
+    needs: update
+    if: needs.update.outputs.changed == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the branch
+      pull-requests: write # open or edit the pull request
+      actions: write # start the checks
+      statuses: write # show their result
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Get the update
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: update
+          path: ${{ runner.temp }}/update
+
+      - name: Push the branch
+        id: push
+        run: |
+          # Take only the files that an update changes
+          git apply --index \
+            --include='data/*' --include='src/data/*' \
+            --include=package.json --include=bun.lock \
+            --include=tests/changes-since-0.0.5.json \
+            "$RUNNER_TEMP/update/data.patch"
+          if git fetch --quiet origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD; then
+            echo 'The branch has this update already.'
+            exit
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet --message 'Update the MIME data'
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          echo 'pushed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        run: |
+          {
+            echo 'The newest data from IANA and mime-db. Look at the parts "Gone" and "Changed" before you merge, and add them to the changelog.'
+            echo
+            cat "$RUNNER_TEMP/update/summary.md"
+            echo
+            echo "Made by the workflow \`update-data.yml\`. The next run replaces this branch, so do not add commits here."
+          } > "$RUNNER_TEMP/body.md"
+          number=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base "$BASE" --title 'Update the MIME data' --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Start the checks and show their result
+        if: steps.push.outputs.pushed == 'true'
+        run: |
+          sha=$(git rev-parse HEAD)
+          run=
+          show() {
+            gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$sha" \
+              -f context='Mimeish CI' -f state="$1" -f description="$2" \
+              -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
+          }
+          gh workflow run ci.yml --ref "$BRANCH"
+          for _ in $(seq 12); do
+            sleep 5
+            run=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$sha" --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$run" ]; then break; fi
+          done
+          if [ -z "$run" ]; then echo '::error::The checks did not start'; exit 1; fi
+          show pending 'The checks are running'
+          for _ in $(seq 60); do
+            sleep 15
+            result=$(gh run view "$run" --json conclusion --jq .conclusion)
+            case "$result" in
+              '') ;;
+              success) show success 'All checks passed'; exit ;;
+              *) show failure "The checks ended with: $result"; exit ;;
+            esac
+          done
+          echo '::error::The checks took more than 15 minutes'
+          exit 1

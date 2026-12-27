@@ -8,9 +8,9 @@
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green" alt="MIT license"></a>
 </p>
 
-- **Complete.** It knows 1792 file extensions, and all 2397 types that [IANA](https://www.iana.org/assignments/media-types/) has registered.
-- **Current.** The data is from 23 December 2026. One command renews it.
-- **Light.** 15 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
+- **Complete.** It knows almost 1800 file extensions, and every type that [IANA](https://www.iana.org/assignments/media-types/) has registered.
+- **Current.** The data comes straight from IANA and mime-db, and is checked for news every month. [sources.json](./data/sources.json) has the date.
+- **Light.** 15.5 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
 
 ## Install
 
@@ -42,12 +42,55 @@ lookup.mime('README') // undefined
 ### MIME type to file extension
 
 ```js
-lookup.extension('text/plain') // 'txt'
+lookup.extension('image/jpeg') // 'jpg'
 lookup.extension('application/json; charset=utf-8') // 'json'
 lookup.extension('text/nope') // undefined
+
+lookup.extensions('image/jpeg') // ['jpg', 'jpeg', 'jpe'], the best one first
+lookup.extensions('text/nope') // []
 ```
 
-The extension comes without a dot.
+Extensions come without a dot.
+
+### Check dropped files
+
+A browser applies `<input accept="…">` to files that a user picks, but not to files that they drop or paste. `matches` does the same check for those.
+
+```js
+import { matches } from 'mimeish'
+
+const accept = 'image/*, .pdf'
+
+dropZone.addEventListener('drop', (event) => {
+  event.preventDefault()
+  const files = [...event.dataTransfer.files]
+  const accepted = files.filter((file) => matches(file, accept))
+})
+```
+
+`accept` follows the [HTML standard](https://html.spec.whatwg.org/multipage/input.html#attr-input-accept): extensions (`.pdf`), `image/*`, `audio/*` and `video/*`, and exact types (`text/csv`), with commas between them. Capitals and spaces do not matter. An empty `accept` takes every file. Other forms, such as `*/*`, `text/*` or `pdf` without a dot, match nothing.
+
+A type in `accept` matches when `file.type` **or** the extension in the file name fits it. Browsers leave `file.type` empty for files they do not know, and some give another type, such as `application/vnd.ms-excel` for a CSV file on Windows.
+
+> **This is not a safety check.** `matches` looks at the name and the type only, and anyone can change both. It does not read the file. Check uploads on your server.
+
+### The small version
+
+`mimeish/lite` knows common web types only: about 300 types in 3.1 kB gzipped instead of 15.5 kB.
+
+```js
+import { lookup } from 'mimeish/lite'
+
+lookup.mime('photo.png') // 'image/png'
+lookup.mime('backup.rar') // undefined, the full version knows it
+```
+
+It has the same functions, and gives the same answer as the full version or none. For `matches`, none is `undefined`: only the full version can tell. In it are:
+
+- the types that Firefox or Chromium lists in its own table, such as images, Office files and PDF
+- the standard types at IANA that own an extension in wide use, such as fonts, `webmanifest` and `yaml`
+
+Vendor types that no browser lists, such as `rar` and `psd`, are not in it.
 
 ### Every MIME type and its status
 
@@ -90,8 +133,11 @@ You need [Bun](https://bun.sh).
 | `bun run build`        | Build `dist` and check its size                          |
 | `bun run test:package` | Use the built package beside 0.0.5, in Node and browsers |
 | `bun run data:update`  | Get the newest MIME data                                 |
+| `bun run test:changes` | Update the list of answers that differ from 0.0.5        |
 
 `test:package` needs a browser: `bunx playwright install chromium`.
+
+Once a month a workflow runs `data:update`, and opens a pull request when the data changed. To start it by hand: Actions, "Update the MIME data", Run workflow.
 
 A tag such as `v1.2.3` publishes to npm. The version in `package.json` must be the same.
 

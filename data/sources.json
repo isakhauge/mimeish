@@ -2,10 +2,19 @@
   "iana": {
     "url": "https://www.iana.org/assignments/media-types/media-types.xml",
     "updated": "2026-12-23",
-    "retrieved": "2026-12-27",
     "sha256": "ee8859a90d9154dfd3bd5eadfa7db8980fe594afaa393db9fc1933fc02d5ba79"
   },
   "mime-db": {
     "version": "1.54.0"
+  },
+  "firefox": {
+    "repository": "mozilla-firefox/firefox",
+    "commit": "6f872a217bf48f8454a98cf4b7bd0a7b5c3248db",
+    "date": "2026-12-21"
+  },
+  "chromium": {
+    "repository": "chromium/chromium",
+    "commit": "898113e55a69f2fcedbf142f770656cdeb1b4d90",
+    "date": "2026-11-30"
   }
 }
