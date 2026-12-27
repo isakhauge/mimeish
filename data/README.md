@@ -44,3 +44,7 @@ The tables of the browsers are in `browsers.json`. `data:update` does not touch 
 **Exceptions** stand in `scripts/rules.ts`, each with its reason. They are for cases where the rule picks the type of another format, or an extension that few people use.
 
 An extension with a dot in it, such as `.ccr.gz`, is left out. `lookup.mime()` sees only the part after the last dot.
+
+## The small version
+
+`mimeish/lite` has the types that Firefox or Chromium lists in its table, and each current type in the standards tree at IANA (without `vnd.`, `prs.` or `x-`) that owns an extension which mime-db knows too. A type comes with all its extensions. If an extension belongs to a type that is not in the small version, `lookup.mime()` gives `undefined` for it.

@@ -121,6 +121,7 @@ The MIME data is new, and comes straight from IANA and mime-db. Everything that 
 ### Added
 
 - `lookup.extensions('image/jpeg')` gives all extensions of a type, the best one first: `['jpg', 'jpeg', 'jpe']`.
+- `mimeish/lite` has the same functions for common web types, in 2.8 kB gzipped. It gives the same answer as the full version or none.
 - `mimeish/registry` has every known MIME type, 2758 in all, and tells which ones are registered at IANA, which are obsolete, and what replaces them.
 - `lookup.extension()` knows 1764 types instead of 961.
 

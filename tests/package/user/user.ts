@@ -1,4 +1,5 @@
 import { lookup, type mimeish } from 'mimeish'
+import { lookup as lite } from 'mimeish/lite'
 import { mediaTypes, type MediaType } from 'mimeish/registry'
 
 export const type: string | undefined = lookup.mime('file.txt')
@@ -10,3 +11,5 @@ export type Mime = typeof mimeish.lookup.mime
 
 // @ts-expect-error The path must be a string
 lookup.mime(1)
+
+export const common: string | undefined = lite.mime('file.txt')

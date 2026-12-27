@@ -52,6 +52,24 @@ lookup.extensions('text/nope') // []
 
 Extensions come without a dot.
 
+### The small version
+
+`mimeish/lite` knows common web types only: about 300 types in 2.8 kB gzipped instead of 15 kB.
+
+```js
+import { lookup } from 'mimeish/lite'
+
+lookup.mime('photo.png') // 'image/png'
+lookup.mime('backup.rar') // undefined, the full version knows it
+```
+
+It has the same functions, and gives the same answer as the full version or none. In it are:
+
+- the types that Firefox or Chromium lists in its own table, such as images, Office files and PDF
+- the standard types at IANA that own an extension in wide use, such as fonts, `webmanifest` and `yaml`
+
+Vendor types that no browser lists, such as `rar` and `psd`, are not in it.
+
 ### Every MIME type and its status
 
 Many types have no file extension. The full list is a separate file, so it costs nothing until you import it (15 kB gzipped).

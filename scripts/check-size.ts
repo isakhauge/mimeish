@@ -7,11 +7,14 @@
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const LIMITS = { mimeish: 16_000, registry: 17_000 }
+const LIMITS = { mimeish: 16_000, lite: 4_000, registry: 17_000 }
 
 for (const [name, limit] of Object.entries(LIMITS)) {
   const code = readFileSync(new URL(`../dist/${name}.js`, import.meta.url))
   const size = gzipSync(code, { level: 9 }).length
+  if (/\bimport\b/.test(code.toString())) {
+    throw new Error(`${name}.js needs another file`)
+  }
   const over = size > limit
   if (over) process.exitCode = 1
   console.log(

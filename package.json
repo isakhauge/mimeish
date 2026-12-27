@@ -42,6 +42,10 @@
       "types": "./types/global.d.ts",
       "default": "./dist/mimeish.js"
     },
+    "./lite": {
+      "types": "./types/lite.d.ts",
+      "default": "./dist/lite.js"
+    },
     "./registry": {
       "types": "./types/registry.d.ts",
       "default": "./dist/registry.js"
@@ -51,7 +55,10 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsc && vp build && bun run size",
+    "build": "tsc && rm -rf dist && bun run build:main && bun run build:lite && bun run build:registry && bun run size",
+    "build:main": "entry=Mimeish vp build",
+    "build:lite": "entry=lite vp build",
+    "build:registry": "entry=registry vp build",
     "size": "bun ./scripts/check-size.ts",
     "data:build": "bun ./scripts/build-data.ts",
     "data:update": "bun ./scripts/update-sources.ts",

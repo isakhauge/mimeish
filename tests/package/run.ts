@@ -91,6 +91,7 @@ try {
   // Browsers
   const page = `<!doctype html><script type="importmap">{"imports":{
     "mimeish": "/mimeish/dist/mimeish.js",
+    "mimeish/lite": "/mimeish/dist/lite.js",
     "mimeish/registry": "/mimeish/dist/registry.js",
     "mimeish-0.0.5": "/mimeish-0.0.5/dist/mimeish.js"
   }}</script>`
@@ -121,9 +122,10 @@ try {
       const result = await tab.evaluate(
         async ({ compareSource, extensions, types }) => {
           const load = (name: string) => import(name)
-          const [before, after, registry] = await Promise.all([
+          const [before, after, lite, registry] = await Promise.all([
             load('mimeish-0.0.5'),
             load('mimeish'),
+            load('mimeish/lite'),
             load('mimeish/registry'),
           ])
           const compareInPage = new Function(`return ${compareSource}`)()
@@ -134,6 +136,12 @@ try {
               new File(['{}'], 'x', { type: 'application/json' }).type,
             ),
             download: new Blob([], { type: after.lookup.mime('a.svg') }).type,
+            lite: extensions.every((extension: string) =>
+              [undefined, after.lookup.mime(`a.${extension}`)].includes(
+                lite.lookup.mime(`a.${extension}`),
+              ),
+            ),
+            liteIcon: lite.lookup.extension('image/png'),
             size: registry.mediaTypes.size,
           }
         },
@@ -147,6 +155,8 @@ try {
           ...expected,
           upload: 'json',
           download: 'image/svg+xml',
+          lite: true,
+          liteIcon: 'png',
           size: types.length,
           errors: [],
         },
