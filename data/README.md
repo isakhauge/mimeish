@@ -1,6 +1,6 @@
 # The MIME data
 
-`bun run data:update` gets the newest sources and builds `src/data` from them. `bun run data:build` does only the second part and needs no network. Look at the diff of `tests/changes-since-0.0.5.json` after an update (`bun run test -u` writes it), then run the tests.
+`bun run data:update` gets the newest sources and builds `src/data` from them. `bun run data:build` does only the second part and needs no network. Then run `bun run test:changes`, look at the diff of `tests/changes-since-0.0.5.json`, and run the tests. A [workflow](../.github/workflows/update-data.yml) does this once a month.
 
 ## Sources
 
@@ -13,7 +13,7 @@
 
 The tables of the browsers are in `browsers.json`. `data:update` does not touch them, since a new one can change answers. To renew them, put newer commits in `scripts/update-browsers.ts` and run `bun run data:browsers`.
 
-`sources.json` holds the date, version and checksum of each. The [WHATWG MIME Sniffing standard](https://mimesniff.spec.whatwg.org/) has no list to import. The tests check the types it names for JavaScript, JSON, HTML and XML.
+`sources.json` holds the date or version of each. The [WHATWG MIME Sniffing standard](https://mimesniff.spec.whatwg.org/) has no list to import. The tests check the types it names for JavaScript, JSON, HTML and XML.
 
 ## The rule when sources disagree
 

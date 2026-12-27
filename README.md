@@ -8,8 +8,8 @@
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green" alt="MIT license"></a>
 </p>
 
-- **Complete.** It knows 1792 file extensions, and all 2397 types that [IANA](https://www.iana.org/assignments/media-types/) has registered.
-- **Current.** The data is from 23 December 2026. One command renews it.
+- **Complete.** It knows almost 1800 file extensions, and every type that [IANA](https://www.iana.org/assignments/media-types/) has registered.
+- **Current.** The data comes straight from IANA and mime-db, and is checked for news every month. [sources.json](./data/sources.json) has the date.
 - **Light.** 15.5 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
 
 ## Install
@@ -133,8 +133,11 @@ You need [Bun](https://bun.sh).
 | `bun run build`        | Build `dist` and check its size                          |
 | `bun run test:package` | Use the built package beside 0.0.5, in Node and browsers |
 | `bun run data:update`  | Get the newest MIME data                                 |
+| `bun run test:changes` | Update the list of answers that differ from 0.0.5        |
 
 `test:package` needs a browser: `bunx playwright install chromium`.
+
+Once a month a workflow runs `data:update`, and opens a pull request when the data changed. To start it by hand: Actions, "Update the MIME data", Run workflow.
 
 A tag such as `v1.2.3` publishes to npm. The version in `package.json` must be the same.
 

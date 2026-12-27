@@ -67,6 +67,7 @@
     "format": "vp fmt",
     "check": "vp check",
     "test": "vp test --coverage",
+    "test:changes": "vp test run tests/compat.spec.ts -u --coverage.enabled=false",
     "test:package": "bun ./tests/package/run.ts"
   },
   "devDependencies": {

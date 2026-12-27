@@ -91,7 +91,6 @@ const sources = {
   iana: {
     url: `${BASE}media-types.xml`,
     updated: registryDate(xml),
-    retrieved: new Date().toISOString().slice(0, 10),
     sha256: hash(xml),
   },
   'mime-db': { version: mimeDb.version },
