@@ -1,5 +1,5 @@
-import { lookup, type mimeish } from 'mimeish'
-import { lookup as lite } from 'mimeish/lite'
+import { lookup, matches, type mimeish } from 'mimeish'
+import { lookup as lite, matches as liteMatches } from 'mimeish/lite'
 import { mediaTypes, type MediaType } from 'mimeish/registry'
 
 export const type: string | undefined = lookup.mime('file.txt')
@@ -13,3 +13,8 @@ export type Mime = typeof mimeish.lookup.mime
 lookup.mime(1)
 
 export const common: string | undefined = lite.mime('file.txt')
+
+// Anything with a name and a type, such as a File
+const file = { name: 'a.png', type: '' }
+export const ok: boolean = matches(file, 'image/*')
+export const maybe: boolean | undefined = liteMatches(file, 'image/*')

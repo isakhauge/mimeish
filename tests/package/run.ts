@@ -142,6 +142,22 @@ try {
               ),
             ),
             liteIcon: lite.lookup.extension('image/png'),
+            dropped: await new Promise((done) => {
+              const transfer = new DataTransfer()
+              transfer.items.add(new File([''], 'A.PNG', { type: 'image/png' }))
+              transfer.items.add(new File([''], 'notes.md'))
+              document.addEventListener('drop', (event) => {
+                const files = [...event.dataTransfer!.files]
+                const accepted = (accept: string) =>
+                  files
+                    .filter((file) => after.matches(file, accept))
+                    .map(({ name }) => name)
+                done([accepted('image/*'), accepted('text/markdown')])
+              })
+              document.dispatchEvent(
+                new DragEvent('drop', { dataTransfer: transfer }),
+              )
+            }),
             size: registry.mediaTypes.size,
           }
         },
@@ -157,6 +173,7 @@ try {
           download: 'image/svg+xml',
           lite: true,
           liteIcon: 'png',
+          dropped: [['A.PNG'], ['notes.md']],
           size: types.length,
           errors: [],
         },

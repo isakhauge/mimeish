@@ -10,7 +10,7 @@
 
 - **Complete.** It knows 1792 file extensions, and all 2397 types that [IANA](https://www.iana.org/assignments/media-types/) has registered.
 - **Current.** The data is from 23 December 2026. One command renews it.
-- **Light.** 15 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
+- **Light.** 15.5 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
 
 ## Install
 
@@ -52,9 +52,31 @@ lookup.extensions('text/nope') // []
 
 Extensions come without a dot.
 
+### Check dropped files
+
+A browser applies `<input accept="…">` to files that a user picks, but not to files that they drop or paste. `matches` does the same check for those.
+
+```js
+import { matches } from 'mimeish'
+
+const accept = 'image/*, .pdf'
+
+dropZone.addEventListener('drop', (event) => {
+  event.preventDefault()
+  const files = [...event.dataTransfer.files]
+  const accepted = files.filter((file) => matches(file, accept))
+})
+```
+
+`accept` follows the [HTML standard](https://html.spec.whatwg.org/multipage/input.html#attr-input-accept): extensions (`.pdf`), `image/*`, `audio/*` and `video/*`, and exact types (`text/csv`), with commas between them. Capitals and spaces do not matter. An empty `accept` takes every file. Other forms, such as `*/*`, `text/*` or `pdf` without a dot, match nothing.
+
+A type in `accept` matches when `file.type` **or** the extension in the file name fits it. Browsers leave `file.type` empty for files they do not know, and some give another type, such as `application/vnd.ms-excel` for a CSV file on Windows.
+
+> **This is not a safety check.** `matches` looks at the name and the type only, and anyone can change both. It does not read the file. Check uploads on your server.
+
 ### The small version
 
-`mimeish/lite` knows common web types only: about 300 types in 2.8 kB gzipped instead of 15 kB.
+`mimeish/lite` knows common web types only: about 300 types in 3.1 kB gzipped instead of 15.5 kB.
 
 ```js
 import { lookup } from 'mimeish/lite'
@@ -63,7 +85,7 @@ lookup.mime('photo.png') // 'image/png'
 lookup.mime('backup.rar') // undefined, the full version knows it
 ```
 
-It has the same functions, and gives the same answer as the full version or none. In it are:
+It has the same functions, and gives the same answer as the full version or none. For `matches`, none is `undefined`: only the full version can tell. In it are:
 
 - the types that Firefox or Chromium lists in its own table, such as images, Office files and PDF
 - the standard types at IANA that own an extension in wide use, such as fonts, `webmanifest` and `yaml`

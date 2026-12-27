@@ -1,3 +1,7 @@
+import type { NamedFile } from './matches.d.ts'
+
+export type { NamedFile }
+
 export interface Lookup {
   /** The MIME type of a file name or path, by its extension */
   mime: (path: string) => string | undefined
@@ -8,6 +12,15 @@ export interface Lookup {
 }
 
 export const lookup: Lookup
+
+/**
+ * Does a file match the `accept` attribute of a file input? For files that
+ * were dropped or pasted, which a browser does not check.
+ *
+ * It looks at the name and the type only. It is no safety check.
+ * @example matches(file, 'image/*,.pdf')
+ */
+export const matches: (file: NamedFile, accept: string) => boolean
 
 /** @deprecated Only a type, and never a value. Use `lookup`. */
 export namespace mimeish {
