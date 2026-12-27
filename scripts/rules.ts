@@ -23,10 +23,31 @@ const TYPE_EXCEPTIONS: Record<string, string> = {
   mts: 'video/mp2t',
 }
 
-/** The rule picks a less known extension here */
-const EXTENSION_EXCEPTIONS: Record<string, string> = {
+/** The rule picks a less known extension here. All but one keep 0.0.5's */
+export const EXTENSION_EXCEPTIONS: Record<string, string> = {
+  // Phones write .3gp, and IANA's page prefers it. Firefox has 3gpp first
+  'video/3gpp': '3gp',
+  // IANA's page prefers 3gp here too, in a sentence that parseField does not
+  // read. 0.0.5 did not know the type
+  'audio/3gpp': '3gp',
   // Apple made the format, and its software writes .mov. mime-db has qt first
   'video/quicktime': 'mov',
+  // A notebook that OneNote exports. An .onetoc is only its table of contents
+  'application/onenote': 'onepkg',
+  // Mail servers and editors use .sieve in full. IANA has siv first
+  'application/sieve': 'sieve',
+  // Windows and Mac programs write .pct. A .pic is most often another format
+  'image/x-pict': 'pct',
+  // The Stylus compiler reads .styl
+  'text/stylus': 'styl',
+  // A .t is most often a test in Perl
+  'text/troff': 'man',
+  // GNU manuals are .texi files
+  'application/x-texinfo': 'texi',
+  // Palm databases are known as .pdb. A .prc is most often a program or a book
+  'application/x-pilot': 'pdb',
+  // Office puts .emz images in mails and pages. A .wmz is also a player skin
+  'application/x-msmetafile': 'emz',
 }
 
 export interface Resolved {
@@ -67,6 +88,9 @@ export function resolve(): Resolved {
   for (const [type, field] of Object.entries(readFields())) {
     const list = claims.get(type) ?? []
     claims.set(type, [...new Set([...list, ...parseField(field)])])
+  }
+  for (const [type, extension] of Object.entries(EXTENSION_EXCEPTIONS)) {
+    claims.set(type, [...new Set([...(claims.get(type) ?? []), extension])])
   }
   const types = [...new Set([...registry.keys(), ...mimeDb.keys()])].sort()
 

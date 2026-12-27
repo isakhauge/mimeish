@@ -49,71 +49,62 @@ The MIME data is new, and comes straight from IANA and mime-db. Everything that 
 
   The old types still work in `lookup.extension()`.
 
-- **`lookup.extension()` gives the extension that people expect** for 61 MIME types: `jpg`, `html` and `mp3` instead of `jpe`, `htm` and `m2a`. 0.0.5 gave the first one in the alphabet. Now it follows Firefox and Chromium, and [a written rule](https://github.com/isakhauge/mimeish/blob/main/data/README.md) for the rest.
+- **`lookup.extension()` gives the extension that people expect** for 52 MIME types: `jpg`, `html` and `mp3` instead of `jpe`, `htm` and `m2a`. 0.0.5 gave the first one in the alphabet. Now it follows Firefox and Chromium, and [a written rule](https://github.com/isakhauge/mimeish/blob/main/data/README.md) for the rest.
 
-  | MIME type                           | 0.0.5      | Now       |
-  | ----------------------------------- | ---------- | --------- |
-  | `application/java-archive`          | `ear`      | `jar`     |
-  | `application/mathml+xml`            | `mathml`   | `mml`     |
-  | `application/mp4`                   | `m4p`      | `mp4`     |
-  | `application/onenote`               | `onepkg`   | `onetoc`  |
-  | `application/pkcs7-mime`            | `p7c`      | `p7m`     |
-  | `application/postscript`            | `ai`       | `ps`      |
-  | `application/rdf+xml`               | `owl`      | `rdf`     |
-  | `application/sieve`                 | `sieve`    | `siv`     |
-  | `application/vnd.acucorp`           | `acutc`    | `atc`     |
-  | `application/vnd.clonk.c4group`     | `c4d`      | `c4g`     |
-  | `application/vnd.dece.data`         | `uvd`      | `uvf`     |
-  | `application/vnd.dece.unspecified`  | `uvvx`     | `uvx`     |
-  | `application/vnd.dece.zip`          | `uvvz`     | `uvz`     |
-  | `application/vnd.fdsn.seed`         | `dataless` | `seed`    |
-  | `application/vnd.framemaker`        | `book`     | `fm`      |
-  | `application/vnd.kahootz`           | `ktr`      | `ktz`     |
-  | `application/vnd.koan`              | `skd`      | `skp`     |
-  | `application/vnd.ms-excel`          | `xla`      | `xls`     |
-  | `application/vnd.ms-powerpoint`     | `pot`      | `ppt`     |
-  | `application/vnd.ms-works`          | `wcm`      | `wps`     |
-  | `application/vnd.palm`              | `oprc`     | `pdb`     |
-  | `application/vnd.quark.quarkxpress` | `qwd`      | `qxd`     |
-  | `application/vnd.solent.sdkm+xml`   | `sdkd`     | `sdkm`    |
-  | `application/vnd.tcpdump.pcap`      | `cap`      | `pcap`    |
-  | `application/vnd.uoml+xml`          | `uo`       | `uoml`    |
-  | `application/x-bzip2`               | `boz`      | `bz2`     |
-  | `application/x-cbr`                 | `cb7`      | `cbr`     |
-  | `application/x-director`            | `cct`      | `dir`     |
-  | `application/x-font-type1`          | `afm`      | `pfa`     |
-  | `application/x-lzh-compressed`      | `lha`      | `lzh`     |
-  | `application/x-msdownload`          | `bat`      | `exe`     |
-  | `application/x-msmediaview`         | `m13`      | `mvb`     |
-  | `application/x-msmetafile`          | `emz`      | `wmz`     |
-  | `application/x-netcdf`              | `cdf`      | `nc`      |
-  | `application/x-pilot`               | `pdb`      | `prc`     |
-  | `application/x-texinfo`             | `texi`     | `texinfo` |
-  | `application/xhtml+xml`             | `xht`      | `xhtml`   |
-  | `application/xml`                   | `rng`      | `xml`     |
-  | `audio/aac`                         | `adts`     | `aac`     |
-  | `audio/midi`                        | `kar`      | `midi`    |
-  | `audio/mp4`                         | `mp4a`     | `m4a`     |
-  | `audio/mpeg`                        | `m2a`      | `mp3`     |
-  | `image/bmp`                         | `dib`      | `bmp`     |
-  | `image/jpeg`                        | `jpe`      | `jpg`     |
-  | `image/jpx`                         | `jpf`      | `jpx`     |
-  | `image/prs.btif`                    | `btf`      | `btif`    |
-  | `image/tiff`                        | `tif`      | `tiff`    |
-  | `image/vnd.dece.graphic`            | `uvg`      | `uvi`     |
-  | `image/vnd.djvu`                    | `djv`      | `djvu`    |
-  | `image/x-pict`                      | `pct`      | `pic`     |
-  | `text/html`                         | `htm`      | `html`    |
-  | `text/markdown`                     | `markdown` | `md`      |
-  | `text/plain`                        | `conf`     | `txt`     |
-  | `text/sgml`                         | `sgm`      | `sgml`    |
-  | `text/stylus`                       | `styl`     | `stylus`  |
-  | `text/troff`                        | `man`      | `t`       |
-  | `text/vcard`                        | `vcard`    | `vcf`     |
-  | `video/3gpp`                        | `3gp`      | `3gpp`    |
-  | `video/jpm`                         | `jpgm`     | `jpm`     |
-  | `video/mpeg`                        | `m1v`      | `mpeg`    |
-  | `video/vnd.mpegurl`                 | `m4u`      | `mxu`     |
+  | MIME type                           | 0.0.5      | Now     |
+  | ----------------------------------- | ---------- | ------- |
+  | `application/java-archive`          | `ear`      | `jar`   |
+  | `application/mathml+xml`            | `mathml`   | `mml`   |
+  | `application/mp4`                   | `m4p`      | `mp4`   |
+  | `application/pkcs7-mime`            | `p7c`      | `p7m`   |
+  | `application/postscript`            | `ai`       | `ps`    |
+  | `application/rdf+xml`               | `owl`      | `rdf`   |
+  | `application/vnd.acucorp`           | `acutc`    | `atc`   |
+  | `application/vnd.clonk.c4group`     | `c4d`      | `c4g`   |
+  | `application/vnd.dece.data`         | `uvd`      | `uvf`   |
+  | `application/vnd.dece.unspecified`  | `uvvx`     | `uvx`   |
+  | `application/vnd.dece.zip`          | `uvvz`     | `uvz`   |
+  | `application/vnd.fdsn.seed`         | `dataless` | `seed`  |
+  | `application/vnd.framemaker`        | `book`     | `fm`    |
+  | `application/vnd.kahootz`           | `ktr`      | `ktz`   |
+  | `application/vnd.koan`              | `skd`      | `skp`   |
+  | `application/vnd.ms-excel`          | `xla`      | `xls`   |
+  | `application/vnd.ms-powerpoint`     | `pot`      | `ppt`   |
+  | `application/vnd.ms-works`          | `wcm`      | `wps`   |
+  | `application/vnd.palm`              | `oprc`     | `pdb`   |
+  | `application/vnd.quark.quarkxpress` | `qwd`      | `qxd`   |
+  | `application/vnd.solent.sdkm+xml`   | `sdkd`     | `sdkm`  |
+  | `application/vnd.tcpdump.pcap`      | `cap`      | `pcap`  |
+  | `application/vnd.uoml+xml`          | `uo`       | `uoml`  |
+  | `application/x-bzip2`               | `boz`      | `bz2`   |
+  | `application/x-cbr`                 | `cb7`      | `cbr`   |
+  | `application/x-director`            | `cct`      | `dir`   |
+  | `application/x-font-type1`          | `afm`      | `pfa`   |
+  | `application/x-lzh-compressed`      | `lha`      | `lzh`   |
+  | `application/x-msdownload`          | `bat`      | `exe`   |
+  | `application/x-msmediaview`         | `m13`      | `mvb`   |
+  | `application/x-netcdf`              | `cdf`      | `nc`    |
+  | `application/xhtml+xml`             | `xht`      | `xhtml` |
+  | `application/xml`                   | `rng`      | `xml`   |
+  | `audio/aac`                         | `adts`     | `aac`   |
+  | `audio/midi`                        | `kar`      | `midi`  |
+  | `audio/mp4`                         | `mp4a`     | `m4a`   |
+  | `audio/mpeg`                        | `m2a`      | `mp3`   |
+  | `image/bmp`                         | `dib`      | `bmp`   |
+  | `image/jpeg`                        | `jpe`      | `jpg`   |
+  | `image/jpx`                         | `jpf`      | `jpx`   |
+  | `image/prs.btif`                    | `btf`      | `btif`  |
+  | `image/tiff`                        | `tif`      | `tiff`  |
+  | `image/vnd.dece.graphic`            | `uvg`      | `uvi`   |
+  | `image/vnd.djvu`                    | `djv`      | `djvu`  |
+  | `text/html`                         | `htm`      | `html`  |
+  | `text/markdown`                     | `markdown` | `md`    |
+  | `text/plain`                        | `conf`     | `txt`   |
+  | `text/sgml`                         | `sgm`      | `sgml`  |
+  | `text/vcard`                        | `vcard`    | `vcf`   |
+  | `video/jpm`                         | `jpgm`     | `jpm`   |
+  | `video/mpeg`                        | `m1v`      | `mpeg`  |
+  | `video/vnd.mpegurl`                 | `m4u`      | `mxu`   |
 
 - **No dependencies.** 0.0.5 installed `mime.json`, although it was already in the bundle.
 - The npm package no longer has the source, the tests and the coverage report in it.

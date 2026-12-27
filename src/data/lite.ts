@@ -118,7 +118,7 @@ sensml+xml sensmlx
 set-payment-initiation setpay
 set-registration-initiation setreg
 shf+xml shf
-sieve siv sieve
+sieve sieve siv
 smil+xml smi smil
 sparql-query rq
 sparql-results+xml srx
@@ -299,7 +299,7 @@ sgml sgml sgm
 shex shex
 spdx spdx
 tab-separated-values tsv
-troff t tr roff man me ms
+troff man t tr roff me ms
 turtle ttl
 uri-list uri uris urls
 vcard vcf vcard
@@ -308,7 +308,7 @@ wgsl wgsl
 xml xml
 
 video
-3gpp 3gpp 3gp
+3gpp 3gp 3gpp
 3gpp2 3g2
 h261 h261
 h263 h263

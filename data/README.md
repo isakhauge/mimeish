@@ -41,6 +41,17 @@ The tables of the browsers are in `browsers.json`. `data:update` does not touch 
 4. The first one for which `lookup.mime()` gives the type back.
 5. The first one in mime-db, then at IANA.
 
+Where the new answer and that of 0.0.5 are both in use, the new one stays for these reasons:
+
+| Type                           | 0.0.5    | Now    | Why                                                         |
+| ------------------------------ | -------- | ------ | ----------------------------------------------------------- |
+| `image/tiff`                   | `tif`    | `tiff` | Firefox and Chromium both give a download this one          |
+| `application/mathml+xml`       | `mathml` | `mml`  | The only one that IANA has, and the first in Firefox        |
+| `application/x-lzh-compressed` | `lha`    | `lzh`  | The type has its name, and mime-db has it first             |
+| `application/x-font-type1`     | `afm`    | `pfa`  | An `.afm` has only the measures of a font, and not the font |
+| `video/vnd.mpegurl`            | `m4u`    | `mxu`  | Both are rare. IANA and mime-db have this one first         |
+| `application/vnd.acucorp`      | `acutc`  | `atc`  | Both are rare. IANA and mime-db have this one first         |
+
 **Exceptions** stand in `scripts/rules.ts`, each with its reason. They are for cases where the rule picks the type of another format, or an extension that few people use.
 
 An extension with a dot in it, such as `.ccr.gz`, is left out. `lookup.mime()` sees only the part after the last dot.

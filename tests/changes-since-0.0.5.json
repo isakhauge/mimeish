@@ -170,10 +170,6 @@
       "m4p",
       "mp4"
     ],
-    "application/onenote": [
-      "onepkg",
-      "onetoc"
-    ],
     "application/pkcs7-mime": [
       "p7c",
       "p7m"
@@ -185,10 +181,6 @@
     "application/rdf+xml": [
       "owl",
       "rdf"
-    ],
-    "application/sieve": [
-      "sieve",
-      "siv"
     ],
     "application/vnd.acucorp": [
       "acutc",
@@ -286,21 +278,9 @@
       "m13",
       "mvb"
     ],
-    "application/x-msmetafile": [
-      "emz",
-      "wmz"
-    ],
     "application/x-netcdf": [
       "cdf",
       "nc"
-    ],
-    "application/x-pilot": [
-      "pdb",
-      "prc"
-    ],
-    "application/x-texinfo": [
-      "texi",
-      "texinfo"
     ],
     "application/xhtml+xml": [
       "xht",
@@ -354,10 +334,6 @@
       "djv",
       "djvu"
     ],
-    "image/x-pict": [
-      "pct",
-      "pic"
-    ],
     "text/html": [
       "htm",
       "html"
@@ -374,21 +350,9 @@
       "sgm",
       "sgml"
     ],
-    "text/stylus": [
-      "styl",
-      "stylus"
-    ],
-    "text/troff": [
-      "man",
-      "t"
-    ],
     "text/vcard": [
       "vcard",
       "vcf"
-    ],
-    "video/3gpp": [
-      "3gp",
-      "3gpp"
     ],
     "video/jpm": [
       "jpgm",

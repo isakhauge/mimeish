@@ -5,7 +5,7 @@ import mimeDb from 'mime-db'
 import mimeDbPackage from 'mime-db/package.json'
 import sources from '../data/sources.json'
 import { build } from '../scripts/build-data.ts'
-import { resolve } from '../scripts/rules.ts'
+import { EXTENSION_EXCEPTIONS, resolve } from '../scripts/rules.ts'
 import {
   findField,
   parseField,
@@ -112,6 +112,7 @@ describe('the extensions', () => {
     for (const [type, list] of Object.entries({ ...chromium, ...firefox })) {
       const possible = list.filter((name) => claims.get(type)?.includes(name))
       if (type === 'application/octet-stream' || !possible.length) continue
+      if (type in EXTENSION_EXCEPTIONS) continue
       expect(lookup.extension(type), type).toBe(possible[0])
       checked++
     }
@@ -224,6 +225,17 @@ describe('well-known extensions', () => {
     ['application/mp4', 'mp4'],
     ['application/octet-stream', 'bin'],
     ['text/markdown', 'md'],
+    ['video/3gpp', '3gp'],
+    ['audio/3gpp', '3gp'],
+    ['video/3gpp2', '3g2'],
+    ['application/onenote', 'onepkg'],
+    ['application/sieve', 'sieve'],
+    ['image/x-pict', 'pct'],
+    ['text/stylus', 'styl'],
+    ['text/troff', 'man'],
+    ['application/x-texinfo', 'texi'],
+    ['application/x-pilot', 'pdb'],
+    ['application/x-msmetafile', 'emz'],
   ])('%s is .%s', (type, extension) => {
     expect(lookup.extension(type)).toBe(extension)
   })

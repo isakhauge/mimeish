@@ -179,7 +179,7 @@ odx odx
 oebps-package+xml opf
 ogg ogx
 omdoc+xml omdoc
-onenote onetoc onetoc2 onetmp onepkg one onea
+onenote onepkg onetoc onetoc2 onetmp one onea
 oxps oxps
 p21 *p21 *stp *step *stpnc *210 ifc
 p21+zip *stpz
@@ -265,7 +265,7 @@ sensml-exi sensmle
 set-payment-initiation setpay
 set-registration-initiation setreg
 shf+xml shf
-sieve siv sieve
+sieve sieve siv
 simple-filter+xml *cl *xml
 sipc *h5
 smil *smil *smi sml
@@ -1252,7 +1252,7 @@ x-msclip clp
 x-msdos-program *exe
 x-msdownload exe dll com bat msi
 x-msmediaview mvb m13 m14
-x-msmetafile wmz *wmf *emf emz
+x-msmetafile emz *wmf wmz *emf
 x-msmoney mny
 x-mspublisher pub
 x-msschedule scd
@@ -1262,7 +1262,7 @@ x-netcdf nc cdf
 x-ns-proxy-autoconfig pac
 x-nzb nzb
 x-perl pl pm
-x-pilot *prc *pdb
+x-pilot *pdb *prc
 x-pkcs12 *p12 *pfx
 x-pkcs7-certificates p7b spc
 x-pkcs7-certreqresp p7r
@@ -1286,7 +1286,7 @@ x-tar tar
 x-tcl tcl tk
 x-tex tex
 x-tex-tfm tfm
-x-texinfo *texinfo *texi
+x-texinfo *texi *texinfo
 x-tgif *obj
 x-ustar ustar
 x-virtualbox-hdd hdd
@@ -1338,7 +1338,7 @@ zstd zst
 
 audio
 32kadpcm 726
-3gpp *3gpp
+3gpp *3gp *3gpp
 aac aac adts loas ass
 adpcm adp
 amr amr
@@ -1535,7 +1535,7 @@ x-jng jng
 x-mrsid-image sid
 x-ms-bmp *bmp
 x-pcx *pcx
-x-pict pic pct
+x-pict pct pic
 x-portable-anymap pnm
 x-portable-bitmap pbm
 x-portable-graymap pgm
@@ -1646,9 +1646,9 @@ shaclc shaclc shc
 shex shex
 slim slim slm
 spdx spdx
-stylus stylus styl
+stylus styl stylus
 tab-separated-values tsv
-troff t tr roff man me ms
+troff man t tr roff me ms
 turtle ttl
 uri-list uri uris urls
 vcard vcf vcard
@@ -1726,7 +1726,7 @@ xml-external-parsed-entity ent *xml
 yaml *yaml *yml
 
 video
-3gpp 3gpp 3gp
+3gpp 3gp 3gpp
 3gpp2 3g2
 h261 h261
 h263 h263
