@@ -1,6 +1,6 @@
 # Third-party notices
 
-The MIME data in this package comes from two sources.
+The MIME data in this package comes from IANA and mime-db. Which extension of a type comes first is based on tables in Firefox and Chromium.
 
 ## IANA media types registry
 
@@ -37,3 +37,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## Firefox and Chromium
+
+<https://github.com/mozilla-firefox/firefox> ([MPL 2.0](https://www.mozilla.org/MPL/2.0/)) and <https://github.com/chromium/chromium> ([BSD 3-Clause](https://github.com/chromium/chromium/blob/main/LICENSE)). No code of theirs is in this package.

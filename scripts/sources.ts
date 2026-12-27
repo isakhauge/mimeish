@@ -26,6 +26,7 @@ export const FIELDS_FILE = new URL(
   import.meta.url,
 )
 
+export const BROWSERS_FILE = new URL('../data/browsers.json', import.meta.url)
 export const SOURCES_FILE = new URL('../data/sources.json', import.meta.url)
 
 /** The date that IANA gives its registry */
@@ -139,3 +140,42 @@ export const readMimeDb = (): Map<string, readonly string[]> =>
       entry.extensions ?? [],
     ]),
   )
+
+/** For each browser: type to extensions, the one it prefers first */
+export const readBrowsers = (): Record<string, Record<string, string[]>> =>
+  JSON.parse(readFileSync(BROWSERS_FILE, 'utf8'))
+
+/** The strings of a C++ list such as `{"image/jpeg", "jpg,jpeg", "JPEG"},` */
+function parseTable(
+  code: string,
+  start: string,
+  end: string,
+  names: Record<string, string> = {},
+): Record<string, string[]> {
+  const table: Record<string, string[]> = {}
+  const body = code
+    .split(start)[1]
+    ?.split(end)[0]
+    .replace(/^#.*|\/\/.*/gm, '')
+  for (const [, type, list] of (body ?? '').matchAll(
+    /\{((?:\s*"[^"]*")+|\w+),\s*"([^"]*)"(?:,\s*"[^"]*")?\}/g,
+  )) {
+    const name = type.includes('"') ? type.replace(/["\s]/g, '') : names[type]
+    if (!name) throw new Error(`No type for ${type}`)
+    table[name] = [...new Set([...(table[name] ?? []), ...list.split(',')])]
+  }
+  if (Object.keys(table).length < 50) throw new Error(`Cannot read ${start}`)
+  return table
+}
+
+export function parseFirefox(code: string, header: string) {
+  const names = Object.fromEntries(
+    [...header.matchAll(/#define\s+(\w+)\s+(?:\\\s*)?"([^"]+)"/g)].map(
+      ([, name, type]) => [name, type],
+    ),
+  )
+  return parseTable(code, 'extraMimeEntries[] = {', '};', names)
+}
+
+export const parseChromium = (code: string) =>
+  parseTable(code, 'kPrimaryMappings[] = {', '// Finds mime type')

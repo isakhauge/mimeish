@@ -6,6 +6,7 @@ import { lookup as published } from 'mimeish-0.0.5'
 import {
   parseField,
   parseRegistry,
+  readBrowsers,
   readFields,
   readMimeDb,
   readRegistry,
@@ -18,12 +19,14 @@ const TYPE_EXCEPTIONS: Record<string, string> = {
   cbz: 'application/vnd.comicbook+zip',
   // MIPC and SIPC are two medical formats that are stored in HDF5 files
   h5: 'application/vnd.hdfgroup.hdf5',
+  // AVCHD cameras write .mts files. The other claim is from a 3D format
+  mts: 'video/mp2t',
 }
 
-/** Type to extension, where 0.0.5 did not do what its README said */
+/** The rule picks a less known extension here */
 const EXTENSION_EXCEPTIONS: Record<string, string> = {
-  // The README promises txt, and 0.0.5 gave conf
-  'text/plain': 'txt',
+  // Apple made the format, and its software writes .mov. mime-db has qt first
+  'video/quicktime': 'mov',
 }
 
 export interface Resolved {
@@ -112,15 +115,32 @@ export function resolve(): Resolved {
     )
   }
 
+  const fields = readFields()
+  const browsers = Object.values(readBrowsers())
   const extensionOf = new Map<string, string>()
   for (const [type, list] of claims) {
     if (!list.length) continue
-    const before = published.extension(type)
-    const kept = [EXTENSION_EXCEPTIONS[type], before, subtype(type)]
+    // Browsers name a file of an unknown type in their own ways
+    const tables = type === 'application/octet-stream' ? [] : browsers
+    const first = tables
+      .map((table) =>
+        table[type]?.find((extension) => list.includes(extension)),
+      )
+      .find((extension) => extension)
+    // What mime-db, IANA and 0.0.5 have as their first choice
+    const votes = [
+      mimeDb.get(type)?.[0],
+      parseField(fields[type] ?? '')[0],
+      published.extension(type),
+    ]
+    const agreed = votes.find(
+      (vote, index) => vote && votes.indexOf(vote, index + 1) > 0,
+    )
+    const named = list.find((extension) => extension === formatName(type))
+    const own = list.find((extension) => typeOf.get(extension) === type)
     extensionOf.set(
       type,
-      kept.find((extension) => extension && list.includes(extension)) ??
-        list[0],
+      EXTENSION_EXCEPTIONS[type] ?? first ?? agreed ?? named ?? own ?? list[0],
     )
   }
 

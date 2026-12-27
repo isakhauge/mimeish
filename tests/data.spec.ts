@@ -9,6 +9,7 @@ import { resolve } from '../scripts/rules.ts'
 import {
   findField,
   parseField,
+  readBrowsers,
   readFields,
   readRegistry,
   registryDate,
@@ -102,6 +103,18 @@ describe('the extensions', () => {
     }
   })
 
+  it('come first as in Firefox, then as in Chromium', () => {
+    const { firefox, chromium } = readBrowsers()
+    let checked = 0
+    for (const [type, list] of Object.entries({ ...chromium, ...firefox })) {
+      const possible = list.filter((name) => claims.get(type)?.includes(name))
+      if (type === 'application/octet-stream' || !possible.length) continue
+      expect(lookup.extension(type), type).toBe(possible[0])
+      checked++
+    }
+    expect(checked).toBeGreaterThan(70)
+  })
+
   it('are all written in mime-db or on the IANA page of the type', () => {
     for (const [type, extension] of pairs) {
       const listed = mimeDb[type]?.extensions?.includes(extension)
@@ -168,6 +181,7 @@ describe('well-known answers', () => {
     ['flac', 'audio/flac'],
     ['wav', 'audio/wav'],
     ['mp4', 'video/mp4'],
+    ['mts', 'video/mp2t'],
     ['webm', 'video/webm'],
     ['mkv', 'video/matroska'],
     ['woff2', 'font/woff2'],
@@ -188,5 +202,26 @@ describe('well-known answers', () => {
   ])('.%s is %s', (extension, type) => {
     expect(lookup.mime(`file.${extension}`)).toBe(type)
     expect(mediaTypes.get(type)?.obsolete).toBe(false)
+  })
+})
+
+describe('well-known extensions', () => {
+  it.each([
+    ['image/jpeg', 'jpg'],
+    ['text/html', 'html'],
+    ['audio/mpeg', 'mp3'],
+    ['audio/mp4', 'm4a'],
+    ['video/quicktime', 'mov'],
+    ['video/mpeg', 'mpeg'],
+    ['application/vnd.ms-excel', 'xls'],
+    ['application/vnd.ms-powerpoint', 'ppt'],
+    ['application/msword', 'doc'],
+    ['application/postscript', 'ps'],
+    ['application/xml', 'xml'],
+    ['application/mp4', 'mp4'],
+    ['application/octet-stream', 'bin'],
+    ['text/markdown', 'md'],
+  ])('%s is .%s', (type, extension) => {
+    expect(lookup.extension(type)).toBe(extension)
   })
 })

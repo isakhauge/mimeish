@@ -42,7 +42,7 @@ lookup.mime('README') // undefined
 ### MIME type to file extension
 
 ```js
-lookup.extension('text/plain') // 'txt'
+lookup.extension('image/jpeg') // 'jpg'
 lookup.extension('application/json; charset=utf-8') // 'json'
 lookup.extension('text/nope') // undefined
 ```

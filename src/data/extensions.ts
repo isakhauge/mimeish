@@ -120,7 +120,7 @@ hyperstudio stk
 inkml+xml ink inkml
 ipfix ipfix
 its+xml its
-java-archive ear jar war
+java-archive jar ear war
 java-serialized-object ser
 java-vm class
 javascript *js
@@ -147,7 +147,7 @@ manifest+json webmanifest
 marc mrc
 marcxml+xml mrcx
 mathematica ma mb nb
-mathml+xml mathml mml
+mathml+xml mml mathml
 mbox mbox
 media-policy-dataset+xml mpf
 mediaservercontrol+xml mscml
@@ -160,7 +160,7 @@ mmt-aei+xml maei
 mmt-usd+xml musd
 mods+xml mods
 mp21 m21 mp21
-mp4 m4p mp4s
+mp4 *mp4 m4p mp4s
 mrb-consumer+xml *xdf
 mrb-publish+xml *xdf
 msix msix
@@ -179,7 +179,7 @@ odx odx
 oebps-package+xml opf
 ogg ogx
 omdoc+xml omdoc
-onenote onepkg one onea onetmp onetoc onetoc2
+onenote onetoc one onea onepkg onetmp onetoc2
 oxps oxps
 p21 *p21 ifc
 p21+zip *stpz
@@ -195,7 +195,7 @@ pics-rules prf
 pidf-diff+xml *xml
 pkcs10 p10
 pkcs12 p12 pfx
-pkcs7-mime p7c p7m
+pkcs7-mime p7m p7c
 pkcs7-signature p7s
 pkcs8 p8
 pkcs8-encrypted p8e
@@ -205,7 +205,7 @@ pkix-crl crl
 pkix-pkipath pkipath
 pkixcmp pki
 pls+xml pls
-postscript ai eps ps
+postscript ps ai eps
 provenance+xml provx
 prs.archive-markdown-format mdz
 prs.bwtc32key b3k
@@ -221,12 +221,12 @@ prs.xsf+xml xsf
 prs.zbook zbook
 pskc+xml pskcxml
 raml+yaml raml
-rdf+xml owl rdf
+rdf+xml rdf owl
 reginfo+xml rif
 relax-ng-compact-syntax rnc
 resource-lists+xml rl
 resource-lists-diff+xml rld
-rfc+xml *xml rfcxml
+rfc+xml rfcxml
 rls-services+xml rs
 route-apd+xml rapd
 route-s-tsid+xml sls
@@ -265,7 +265,7 @@ sensml-exi sensmle
 set-payment-initiation setpay
 set-registration-initiation setreg
 shf+xml shf
-sieve sieve siv
+sieve siv sieve
 simple-filter+xml *cl
 sipc *h5
 smil *smil sml
@@ -279,7 +279,7 @@ sru+xml sru
 ssdl+xml ssdl
 ssml+xml ssml
 stix+json stix
-suit-envelope+cose *cbor suit
+suit-envelope+cose suit
 swid+cbor coswid
 swid+xml swidtag
 tamp-apex-update tau
@@ -328,7 +328,7 @@ vnd.abdalsecuritygroup.lockbox ablbx
 vnd.accpac.simply.aso aso
 vnd.accpac.simply.imp imp
 vnd.acucobol acu
-vnd.acucorp acutc atc
+vnd.acucorp atc acutc
 vnd.adobe.air-application-installer-package+zip air
 vnd.adobe.flash.movie *swf
 vnd.adobe.formscentral.fcdt fcdt
@@ -412,7 +412,7 @@ vnd.cinderella cdy
 vnd.citationstyles.style+xml csl
 vnd.claymore cla
 vnd.cloanto.rp9 rp9
-vnd.clonk.c4group c4d c4f c4g c4p c4u
+vnd.clonk.c4group c4g c4d c4f c4p c4u
 vnd.cluetrust.cartomobile-config c11amc
 vnd.cluetrust.cartomobile-config-pkg c11amz
 vnd.cmmf-configuration-information+json *json
@@ -446,7 +446,7 @@ vnd.crick.clicker.template clkt
 vnd.crick.clicker.wordbank clkw
 vnd.criticaltools.wbs+xml wbs
 vnd.cryptii.pipe+json *json
-vnd.crypto-shade-file *ssv ssvc
+vnd.crypto-shade-file ssvc
 vnd.cryptomator.encrypted c9r c9s
 vnd.cryptomator.vault cryptomator
 vnd.ctc-posml pml
@@ -470,10 +470,10 @@ vnd.dataresource+json *json
 vnd.dbf dbf
 vnd.dcmp+xml dcmp
 vnd.debian.binary-package *deb
-vnd.dece.data uvd uvf uvvd uvvf
+vnd.dece.data uvf uvd uvvd uvvf
 vnd.dece.ttml+xml uvt uvvt
-vnd.dece.unspecified uvvx uvx
-vnd.dece.zip uvvz uvz
+vnd.dece.unspecified uvx uvvx
+vnd.dece.zip uvz uvvz
 vnd.deckyard.deck deck
 vnd.denovo.fcselayout-link fe_launch
 vnd.desmume.movie dsm
@@ -538,7 +538,7 @@ vnd.familysearch.gedcom+zip gdz
 vnd.fastcopy-disk-image dim
 vnd.fdf *fdf
 vnd.fdsn.mseed mseed mseed3
-vnd.fdsn.seed dataless seed
+vnd.fdsn.seed seed dataless
 vnd.fdsn.stationxml+xml *xml
 vnd.fgb fgb
 vnd.ficlab.flb+zip flb
@@ -551,7 +551,7 @@ vnd.flographit gph
 vnd.fluxtime.clip ftc
 vnd.font-fontforge-sfd sfd
 vnd.foritech.container ftech
-vnd.framemaker book fm frame maker
+vnd.framemaker fm book frame maker
 vnd.frogans.fnc fnc
 vnd.frogans.ltf ltf
 vnd.fsc.weblaunch fsc
@@ -623,7 +623,7 @@ vnd.handheld-entertainment+xml zmm
 vnd.hbci hbci bpd hbc kom pkd upa
 vnd.hc+json *json
 vnd.hcl-bireports *rep
-vnd.hdfgroup.hdf4 *hdf h4 hdf4
+vnd.hdfgroup.hdf4 h4 hdf4
 vnd.hdfgroup.hdf5 h5 hdf5
 vnd.hdt hdt
 vnd.heroku+json *json
@@ -692,7 +692,7 @@ vnd.jcp.javame.midlet-rms rms
 vnd.jisp jisp
 vnd.joost.joda-archive joda
 vnd.jupyter *ipynb
-vnd.kahootz ktr ktz
+vnd.kahootz ktz ktr
 vnd.kde.karbon karbon
 vnd.kde.kchart chrt
 vnd.kde.kformula kfo
@@ -708,7 +708,7 @@ vnd.keyman.kmx kmx
 vnd.kidspiration kia
 vnd.kinar kne knp sdf
 vnd.klypix+zip klypix
-vnd.koan skd skm skp skt
+vnd.koan skp skd skm skt
 vnd.kodak-descriptor sse
 vnd.krypteon.krpt krpt
 vnd.las las
@@ -724,7 +724,7 @@ vnd.lotus-1-2-3 123
 vnd.lotus-approach apr
 vnd.lotus-freelance pre prz
 vnd.lotus-notes nsf
-vnd.lotus-organizer *org or3
+vnd.lotus-organizer or3
 vnd.lotus-screencam scm
 vnd.lotus-wordpro lwp
 vnd.lukuid.package+zip luku
@@ -745,7 +745,7 @@ vnd.mdl-mbsdf mbsdf
 vnd.medcalcdata mc1
 vnd.mediastation.cdkey cdkey
 vnd.medicalholodeck.recordxr rxr
-vnd.mermaid *mmd mermaid
+vnd.mermaid mermaid
 vnd.mfer mwf
 vnd.mfmp mfm
 vnd.micro+json *json
@@ -770,7 +770,7 @@ vnd.ms-3mfdocument *3mf
 vnd.ms-artgalry cil
 vnd.ms-asf asf
 vnd.ms-cab-compressed cab
-vnd.ms-excel xla xlc xlm xls xlt xlw
+vnd.ms-excel xls xla xlc xlm xlt xlw
 vnd.ms-excel.addin.macroenabled.12 xlam
 vnd.ms-excel.sheet.binary.macroenabled.12 xlsb
 vnd.ms-excel.sheet.macroenabled.12 xlsm
@@ -783,7 +783,7 @@ vnd.ms-officetheme thmx
 vnd.ms-outlook msg
 vnd.ms-pki.seccat cat
 vnd.ms-pki.stl *stl
-vnd.ms-powerpoint pot pps ppt
+vnd.ms-powerpoint ppt pot pps
 vnd.ms-powerpoint.addin.macroenabled.12 ppam
 vnd.ms-powerpoint.presentation.macroenabled.12 pptm
 vnd.ms-powerpoint.slide.macroenabled.12 sldm
@@ -793,7 +793,7 @@ vnd.ms-project mpp mpt
 vnd.ms-visio.viewer vdx
 vnd.ms-word.document.macroenabled.12 docm
 vnd.ms-word.template.macroenabled.12 dotm
-vnd.ms-works wcm wdb wks wps
+vnd.ms-works wps wcm wdb wks
 vnd.ms-wpl wpl
 vnd.ms-xpsdocument xps
 vnd.msa-disk-image msa
@@ -810,7 +810,7 @@ vnd.nato.bindingdataobject+xml bdo
 vnd.nato.openxmlformats-package.iepd+zip iepd
 vnd.nearst.inv+json *json
 vnd.nebumind.line nebul line
-vnd.nervana *ent bkm entity kcm req request
+vnd.nervana entity bkm kcm req request
 vnd.netfpx *fpx
 vnd.neurolanguage.nlu nlu
 vnd.ngdtuanh.abook+zip abook
@@ -951,7 +951,7 @@ vnd.osgi.bundle *jar
 vnd.osgi.dp dp
 vnd.osgi.subsystem esa
 vnd.oxli.countgraph oxlicg
-vnd.palm oprc pdb pqa
+vnd.palm pdb oprc pqa
 vnd.panoply plp
 vnd.pasti-stx-disk-image stx
 vnd.patentdive dive
@@ -990,7 +990,7 @@ vnd.pwg-xhtml-print+xml xhtm
 vnd.pyon+json pyon
 vnd.qualcomm.brew-app-res bar
 vnd.quantumsequrity.qnsqy qs
-vnd.quark.quarkxpress qwd qwt qxb qxd qxl qxt
+vnd.quark.quarkxpress qxd qwd qwt qxb qxl qxt
 vnd.quobject-quoxdocument quox quiz
 vnd.r74n.sandboxels+json sbxls
 vnd.rainstor.data tree
@@ -1011,7 +1011,7 @@ vnd.rs-274x *gbr
 vnd.sailingtracker.track st
 vnd.salvanote.sal sal
 vnd.sar sar
-vnd.scribus *scd sla slaz
+vnd.scribus sla slaz
 vnd.sealed.3df s3df
 vnd.sealed.csf scsf
 vnd.sealed.doc sdoc s1w sdo
@@ -1048,10 +1048,10 @@ vnd.snesdev-page-table ptrom pt
 vnd.softpres-ipf-disk-image ipf
 vnd.software602.filler.form+xml fo
 vnd.software602.filler.form-xml-zip zfo
-vnd.solent.sdkm+xml sdkd sdkm
+vnd.solent.sdkm+xml sdkm sdkd
 vnd.spotfire.dxp dxp
 vnd.spotfire.sfs sfs
-vnd.sri vire sri viax vio virc virx viu3 viup
+vnd.sri sri viax vio virc vire virx viu3 viup
 vnd.stardivision.calc sdc
 vnd.stardivision.draw sda
 vnd.stardivision.impress sdd
@@ -1086,7 +1086,7 @@ vnd.syncml.dmddf+xml ddf
 vnd.tablafocus.notation tabla
 vnd.tableschema+json *json
 vnd.tao.intent-module-archive tao
-vnd.tcpdump.pcap cap dmp pcap
+vnd.tcpdump.pcap pcap cap dmp
 vnd.think-cell.ppttc+json ppttc
 vnd.tmd.mediaflex.api+xml *xml
 vnd.tml vfr viaframe
@@ -1099,14 +1099,14 @@ vnd.ufdl ufd frm ufdl
 vnd.uiq.theme utz
 vnd.umajin umj
 vnd.unity unityweb
-vnd.uoml+xml uo uoml
+vnd.uoml+xml uoml uo
 vnd.uri-map urim urimap
 vnd.valve.source.material vmt
 vnd.vcx vcx
-vnd.vd-study *sxi model-inter mxi study-inter
-vnd.vectorworks *mcd vwx
+vnd.vd-study mxi model-inter study-inter
+vnd.vectorworks vwx
 vnd.vel+json *json
-vnd.veritone.aion+json *json aion vtnstd
+vnd.veritone.aion+json aion vtnstd
 vnd.vertifile.pvf pvf
 vnd.ves.encrypted ves
 vnd.vidsoft.vidconference *vsc
@@ -1188,8 +1188,8 @@ x-bittorrent torrent
 x-blender blend
 x-blorb blb blorb
 x-bzip bz
-x-bzip2 boz bz2
-x-cbr cb7 cba cbr cbt
+x-bzip2 bz2 boz
+x-cbr cbr cb7 cba cbt
 x-cdlink vcd
 x-cfs-compressed cfs
 x-chat chat
@@ -1202,7 +1202,7 @@ x-cpio cpio
 x-csh csh
 x-debian-package deb udeb
 x-dgc-compressed dgc
-x-director cct cst cxt dcr dir dxr fgd swa w3d
+x-director dir cct cst cxt dcr dxr fgd swa w3d
 x-doom wad
 x-dtbncx+xml ncx
 x-dtbook+xml dtb
@@ -1215,7 +1215,7 @@ x-font-ghostscript gsf
 x-font-linux-psf psf
 x-font-pcf pcf
 x-font-snf snf
-x-font-type1 afm pfa pfb pfm
+x-font-type1 pfa afm pfb pfm
 x-freearc arc
 x-futuresplash spl
 x-gca-compressed gca
@@ -1236,7 +1236,7 @@ x-java-jnlp-file jnlp
 x-keepass2 kdbx
 x-latex latex
 x-lua-bytecode luac
-x-lzh-compressed lha lzh
+x-lzh-compressed lzh lha
 x-makeself run
 x-mie mie
 x-mobipocket-ebook mobi
@@ -1250,19 +1250,19 @@ x-msbinder obd
 x-mscardfile crd
 x-msclip clp
 x-msdos-program *exe
-x-msdownload bat com dll exe msi
-x-msmediaview m13 m14 mvb
-x-msmetafile emz wmz
+x-msdownload exe bat com dll msi
+x-msmediaview mvb m13 m14
+x-msmetafile wmz emz
 x-msmoney mny
 x-mspublisher pub
 x-msschedule scd
 x-msterminal trm
 x-mswrite wri
-x-netcdf cdf nc
+x-netcdf nc cdf
 x-ns-proxy-autoconfig pac
 x-nzb nzb
 x-perl pl pm
-x-pilot *pdb
+x-pilot *prc
 x-pkcs12 *p12
 x-pkcs7-certificates p7b spc
 x-pkcs7-certreqresp p7r
@@ -1286,7 +1286,7 @@ x-tar tar
 x-tcl tcl tk
 x-tex tex
 x-tex-tfm tfm
-x-texinfo *texi
+x-texinfo *texinfo
 x-tgif *obj
 x-ustar ustar
 x-virtualbox-hdd hdd
@@ -1317,9 +1317,9 @@ xcon-conference-info+xml *xml
 xcon-conference-info-diff+xml *xml
 xenc+xml xenc
 xfdf xfdf
-xhtml+xml xht xhtml
+xhtml+xml xhtml xht
 xliff+xml xlf
-xml rng xsd
+xml *xml rng xsd
 xml-dtd dtd mod
 xml-external-parsed-entity *xml
 xml-patch+xml *xml
@@ -1339,7 +1339,7 @@ zstd zst
 audio
 32kadpcm 726
 3gpp *3gpp
-aac adts aac ass loas
+aac aac adts ass loas
 adpcm adp
 amr amr
 amr-wb awb
@@ -1358,16 +1358,16 @@ flac flac
 ilbc lbc
 matroska mka
 mhas mhas
-midi kar mid midi rmi
+midi midi kar mid rmi
 midi-clip midi2
 mobile-xmf mxmf
 mp3 *mp3
-mp4 mp4a m4a m4b
-mpeg m2a m3a mp1 mp2 mp2a mp3 mpga
+mp4 m4a m4b mp4a
+mpeg mp3 m2a m3a mp1 mp2 mp2a mpga
 ogg oga ogg opus spx
 prs.aaud aaud
 prs.elupon-eua eua
-prs.sid *sid psid
+prs.sid psid
 s3m s3m
 silk sil
 smv *smv
@@ -1375,7 +1375,7 @@ smv-qcp qcp
 sofa sofa
 soundfont sf2
 sp-midi *mid
-usac *loas xhe
+usac xhe
 vnd.audiokoz koz
 vnd.blockfact.facta facta
 vnd.dece.audio uva uvva
@@ -1443,7 +1443,7 @@ apng apng
 avci avci
 avcs avcs
 avif avif hif
-bmp dib bmp
+bmp bmp dib
 cgm cgm
 dicom-rle drle
 dpx dpx
@@ -1463,11 +1463,11 @@ jaii jaii
 jais jais
 jls jls
 jp2 jp2 jpg2
-jpeg jpe jpeg jpg
+jpeg jpg jpe jpeg
 jph jph
 jphc jhc
 jpm jpm jpgm
-jpx jpf jpx
+jpx jpx jpf
 jxl jxl
 jxr jxr
 jxra jxra
@@ -1481,19 +1481,19 @@ ktx2 ktx2
 pjpeg jfif
 png png
 prs.aimg aimg
-prs.btif btf btif
+prs.btif btif btf
 prs.pti pti
 sgi sgi
 svg+xml svg svgz
 t38 t38
-tiff tif tiff
+tiff tiff tif
 tiff-fx tfx
 vnd.adobe.photoshop psd
 vnd.airzip.accelerator.azv azv
 vnd.blockfact.facti facti
 vnd.clip clip
-vnd.dece.graphic uvg uvi uvvg uvvi
-vnd.djvu djv djvu
+vnd.dece.graphic uvi uvg uvvg uvvi
+vnd.djvu djvu djv
 vnd.dvb.subtitle *sub
 vnd.dwg dwg
 vnd.dxf dxf
@@ -1512,7 +1512,7 @@ vnd.ms-modi mdi
 vnd.ms-photo wdp
 vnd.net-fpx npx
 vnd.pco.b16 b16
-vnd.radiance *pic hdr rgbe xyze
+vnd.radiance hdr rgbe xyze
 vnd.sealed.png spng s1n spn
 vnd.sealedmedia.softseal.gif sgif s1g
 vnd.sealedmedia.softseal.jpg sjpg s1j sjp
@@ -1535,7 +1535,7 @@ x-jng jng
 x-mrsid-image sid
 x-ms-bmp *bmp
 x-pcx *pcx
-x-pict pct pic
+x-pict pic pct
 x-portable-anymap pnm
 x-portable-bitmap pbm
 x-portable-graymap pgm
@@ -1583,8 +1583,8 @@ vnd.godot.scene.binary scn escn
 vnd.godot.scene.text tscn
 vnd.gs-gdl *gdl
 vnd.gtw gtw
-vnd.moml+xml *xml moml
-vnd.mts mts
+vnd.moml+xml moml
+vnd.mts *mts
 vnd.opengex ogex
 vnd.parasolid.transmit.binary x_b xmt_bin
 vnd.parasolid.transmit.text x_t xmt_txt
@@ -1619,13 +1619,13 @@ csv-schema csvs
 dns soa zone
 ecmascript es
 gff3 gff3
-html htm html shtml
+html html htm shtml
 jade jade
 javascript js mjs
 jcr-cnd cnd
 jsx jsx
 less less
-markdown markdown md
+markdown md markdown
 mathml *mml
 mdx mdx
 mizar miz
@@ -1633,7 +1633,7 @@ n3 n3
 org org
 plain txt conf def in ini list log text
 provenance-notation provn
-prs.fallenstein.rst *txt rst
+prs.fallenstein.rst rst
 prs.lines.tag dsc tag
 prs.mtsv mtsv
 prs.prop.logic *txt
@@ -1641,21 +1641,21 @@ prs.texi *texi
 qml qml
 richtext rtx
 rtf rtf
-sgml sgm sgml
+sgml sgml sgm
 shaclc shaclc shc
 shex shex
 slim slim slm
 spdx spdx
-stylus styl stylus
+stylus stylus styl
 tab-separated-values tsv
-troff man me ms roff t tr
+troff t man me ms roff tr
 turtle ttl
 uri-list uri uris urls
-vcard vcard vcf
+vcard vcf vcard
 vnd.a a
 vnd.abc abc
 vnd.ascii-art ascii
-vnd.bovnar bvnr bovnar
+vnd.bovnar bovnar bvnr
 vnd.curl curl
 vnd.curl.dcurl dcurl
 vnd.curl.mcurl mcurl
@@ -1681,7 +1681,7 @@ vnd.in3d.3dml 3dml 3dm
 vnd.in3d.spot spot spo
 vnd.iptc.newsml *xml
 vnd.iptc.nitf *xml
-vnd.longform lf longform
+vnd.longform longform lf
 vnd.ms-mediapackage *mpf
 vnd.net2phone.commcenter.command ccc
 vnd.senx.warpscript mc2
@@ -1722,25 +1722,25 @@ x-uuencode uu
 x-vcalendar vcs
 x-vcard *vcf
 xml xml
-xml-external-parsed-entity *xml ent
+xml-external-parsed-entity ent
 yaml *yaml
 
 video
-3gpp 3gp 3gpp
+3gpp 3gpp 3gp
 3gpp2 3g2
 h261 h261
 h263 h263
 h264 h264
 iso.segment m4s
 jpeg jpgv
-jpm *jpgm
+jpm *jpm
 lottie+json lot
 matroska mkv
 matroska-3d *mk3d
 mj2 mj2 mjp2
-mp2t ts m2t m2ts
+mp2t ts m2t m2ts mts
 mp4 mp4 mp4v mpg4
-mpeg m1v m2v mpe mpeg mpg
+mpeg mpeg m1v m2v mpe mpg
 ogg ogv
 prs.avid avid
 quicktime mov qt
@@ -1754,7 +1754,7 @@ vnd.dece.video uvv uvvv
 vnd.dvb.file dvb
 vnd.fvt fvt
 vnd.hns.video *rm
-vnd.mpegurl m4u mxu
+vnd.mpegurl mxu m4u
 vnd.ms-playready.media.pyv pyv
 vnd.nokia.interleaved-multimedia nim
 vnd.nokia.mp4vr *mp4
@@ -1763,7 +1763,7 @@ vnd.planar yuv
 vnd.radgamettools.bink bik bk2
 vnd.radgamettools.smacker smk
 vnd.sealed.mpeg1 smpg s11
-vnd.sealed.mpeg4 *smpg s14
+vnd.sealed.mpeg4 s14
 vnd.sealed.swf sswf ssw
 vnd.sealedmedia.softseal.mov smov s1q smo
 vnd.uvvu.mp4 uvu uvvu

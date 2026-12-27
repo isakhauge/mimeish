@@ -55,6 +55,7 @@
     "size": "bun ./scripts/check-size.ts",
     "data:build": "bun ./scripts/build-data.ts",
     "data:update": "bun ./scripts/update-sources.ts",
+    "data:browsers": "bun ./scripts/update-browsers.ts",
     "lint": "vp lint",
     "format": "vp fmt",
     "check": "vp check",

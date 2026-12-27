@@ -4,11 +4,14 @@
 
 ## Sources
 
-| Source                                                            | What it gives                        | Where                                                                  |
-| ----------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- |
-| [IANA media types](https://www.iana.org/assignments/media-types/) | Types, and which ones are obsolete   | `iana/media-types.xml`, the file as IANA serves it                     |
-| The registration page of each type at IANA                        | File extensions                      | `iana/file-extensions.json`, the text of the "File extension(s)" field |
-| [mime-db](https://github.com/jshttp/mime-db)                      | Types and extensions that IANA lacks | The `mime-db` package, pinned in `package.json`                        |
+| Source                                                                                                                                                                                                   | What it gives                        | Where                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| [IANA media types](https://www.iana.org/assignments/media-types/)                                                                                                                                        | Types, and which ones are obsolete   | `iana/media-types.xml`, the file as IANA serves it                     |
+| The registration page of each type at IANA                                                                                                                                                               | File extensions                      | `iana/file-extensions.json`, the text of the "File extension(s)" field |
+| [mime-db](https://github.com/jshttp/mime-db)                                                                                                                                                             | Types and extensions that IANA lacks | The `mime-db` package, pinned in `package.json`                        |
+| [Firefox](https://github.com/mozilla-firefox/firefox/blob/main/uriloader/exthandler/nsExternalHelperAppService.cpp) and [Chromium](https://github.com/chromium/chromium/blob/main/net/base/mime_util.cc) | The best extension of a type         | `browsers.json`                                                        |
+
+The tables of the browsers are in `browsers.json`. `data:update` does not touch them, since a new one can change answers. To renew them, put newer commits in `scripts/update-browsers.ts` and run `bun run data:browsers`.
 
 `sources.json` holds the date, version and checksum of each. The [WHATWG MIME Sniffing standard](https://mimesniff.spec.whatwg.org/) has no list to import. The tests check the types it names for JavaScript, JSON, HTML and XML.
 
@@ -30,8 +33,14 @@
    8. a type without a `+suffix`
    9. the shorter name, then the alphabet
 
-**A type can have many extensions.** `lookup.extension()` gives the answer of version 0.0.5 if there was one, else the extension that is named like the type, else the first one in mime-db, else the first one at IANA.
+**A type can have many extensions.** The best one is what `lookup.extension()` answers. The first of these that gives one decides:
 
-**Exceptions** stand in `scripts/rules.ts`, each with its reason. They are for cases where the rule picks the type of another format.
+1. The table in Firefox, then the one in Chromium, of the extension that a download of the type gets: `jpg`, `html`, `mp3`, `xls`. Not for `application/octet-stream`, which can be anything.
+2. The first choice of two out of three: mime-db, the page at IANA, and version 0.0.5.
+3. The extension that is named like the type.
+4. The first one for which `lookup.mime()` gives the type back.
+5. The first one in mime-db, then at IANA.
+
+**Exceptions** stand in `scripts/rules.ts`, each with its reason. They are for cases where the rule picks the type of another format, or an extension that few people use.
 
 An extension with a dot in it, such as `.ccr.gz`, is left out. `lookup.mime()` sees only the part after the last dot.
