@@ -98,6 +98,9 @@ describe('the extensions', () => {
   it('have an answer for every type with an extension', () => {
     for (const [type, list] of claims) {
       const answer = lookup.extension(type)
+      const all = lookup.extensions(type)
+      expect([...all].sort(), type).toEqual([...list].sort())
+      expect(all[0], type).toBe(answer)
       if (list.length) expect(list, type).toContain(answer)
       else expect(answer, type).toBeUndefined()
     }

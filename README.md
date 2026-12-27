@@ -45,9 +45,12 @@ lookup.mime('README') // undefined
 lookup.extension('image/jpeg') // 'jpg'
 lookup.extension('application/json; charset=utf-8') // 'json'
 lookup.extension('text/nope') // undefined
+
+lookup.extensions('image/jpeg') // ['jpg', 'jpeg', 'jpe'], the best one first
+lookup.extensions('text/nope') // []
 ```
 
-The extension comes without a dot.
+Extensions come without a dot.
 
 ### Every MIME type and its status
 
