@@ -22,5 +22,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
+  "exclude": ["tests/package/user"],
   "include": ["src", "scripts", "tests", "types", "vite.config.ts"]
 }

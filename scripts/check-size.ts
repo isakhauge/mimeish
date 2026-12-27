@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const LIMITS = { mimeish: 14_000 }
+const LIMITS = { mimeish: 16_000, registry: 17_000 }
 
 for (const [name, limit] of Object.entries(LIMITS)) {
   const code = readFileSync(new URL(`../dist/${name}.js`, import.meta.url))

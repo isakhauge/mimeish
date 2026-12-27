@@ -6,6 +6,7 @@ export default defineConfig({
     singleQuote: true,
     tabWidth: 2,
     printWidth: 80,
+    ignorePatterns: ['data/iana/**', 'src/data/**', 'tests/*.json'],
   },
   test: {
     include: ['tests/**/*.spec.ts'],
@@ -30,7 +31,10 @@ export default defineConfig({
       output: { minify: true },
     },
     lib: {
-      entry: { mimeish: './src/Mimeish.ts' },
+      entry: {
+        mimeish: './src/Mimeish.ts',
+        registry: './src/registry.ts',
+      },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,
     },
