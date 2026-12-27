@@ -1631,7 +1631,7 @@ mdx mdx
 mizar miz
 n3 n3
 org org
-plain conf def in ini list log text txt
+plain txt conf def in ini list log text
 provenance-notation provn
 prs.fallenstein.rst *txt rst
 prs.lines.tag dsc tag

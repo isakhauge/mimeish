@@ -10,6 +10,11 @@ describe('Lookup', () => {
     expect(lookup.extension('application/json')).toBe('json')
   })
 
+  it('should do what the README says', () => {
+    expect(lookup.mime('file.txt')).toBe('text/plain')
+    expect(lookup.extension('text/plain')).toBe('txt')
+  })
+
   it('should return undefined when there is no extension', () => {
     expect(lookup.mime('')).toBeUndefined()
   })

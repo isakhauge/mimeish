@@ -153,5 +153,10 @@
       "text/vcard"
     ]
   },
-  "extension": {}
+  "extension": {
+    "text/plain": [
+      "conf",
+      "txt"
+    ]
+  }
 }

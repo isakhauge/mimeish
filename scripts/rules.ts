@@ -21,7 +21,10 @@ const TYPE_EXCEPTIONS: Record<string, string> = {
 }
 
 /** Type to extension, where 0.0.5 did not do what its README said */
-const EXTENSION_EXCEPTIONS: Record<string, string> = {}
+const EXTENSION_EXCEPTIONS: Record<string, string> = {
+  // The README promises txt, and 0.0.5 gave conf
+  'text/plain': 'txt',
+}
 
 export interface Resolved {
   registry: Map<string, IanaRecord>
