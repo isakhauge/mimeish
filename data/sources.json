@@ -1,0 +1,11 @@
+{
+  "iana": {
+    "url": "https://www.iana.org/assignments/media-types/media-types.xml",
+    "updated": "2026-12-23",
+    "retrieved": "2026-12-27",
+    "sha256": "ee8859a90d9154dfd3bd5eadfa7db8980fe594afaa393db9fc1933fc02d5ba79"
+  },
+  "mime-db": {
+    "version": "1.54.0"
+  }
+}

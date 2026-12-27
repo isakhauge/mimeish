@@ -1,0 +1,43 @@
+name: Reusable - Bun Test + Coverage (Coveralls)
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: 'Directory of the project (if not repo root)'
+        required: false
+        type: string
+        default: '.'
+      upload-to-coveralls:
+        description: 'Whether to upload coverage to Coveralls'
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  test-coverage:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run tests with coverage
+        run: bun run test
+
+      - name: Upload coverage to Coveralls
+        if: ${{ inputs.upload-to-coveralls }}
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ${{ inputs.working-directory }}/coverage/lcov.info

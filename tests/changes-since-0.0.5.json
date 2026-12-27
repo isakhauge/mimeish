@@ -1,0 +1,162 @@
+{
+  "mime": {
+    "bdoc": [
+      "application/x-bdoc",
+      "application/bdoc"
+    ],
+    "fdf": [
+      "application/vnd.fdf",
+      "application/fdf"
+    ],
+    "mml": [
+      "text/mathml",
+      "application/mathml+xml"
+    ],
+    "p12": [
+      "application/x-pkcs12",
+      "application/pkcs12"
+    ],
+    "pfx": [
+      "application/x-pkcs12",
+      "application/pkcs12"
+    ],
+    "gbr": [
+      "application/rpki-ghostbusters",
+      "application/vnd.gerber"
+    ],
+    "sql": [
+      "application/x-sql",
+      "application/sql"
+    ],
+    "list3820": [
+      "application/vnd.ibm.modcap",
+      "application/vnd.afpc.modca"
+    ],
+    "listafp": [
+      "application/vnd.ibm.modcap",
+      "application/vnd.afpc.modca"
+    ],
+    "afp": [
+      "application/vnd.ibm.modcap",
+      "application/vnd.afpc.modca"
+    ],
+    "key": [
+      "application/x-iwork-keynote-sffkey",
+      "application/vnd.apple.keynote"
+    ],
+    "numbers": [
+      "application/x-iwork-numbers-sffnumbers",
+      "application/vnd.apple.numbers"
+    ],
+    "pages": [
+      "application/x-iwork-pages-sffpages",
+      "application/vnd.apple.pages"
+    ],
+    "pgn": [
+      "application/x-chess-pgn",
+      "application/vnd.chess-pgn"
+    ],
+    "coffee": [
+      "text/coffeescript",
+      "application/vnd.coffeescript"
+    ],
+    "cbz": [
+      "application/x-cbr",
+      "application/vnd.comicbook+zip"
+    ],
+    "mlp": [
+      "application/vnd.dolby.mlp",
+      "audio/vnd.dolby.mlp"
+    ],
+    "org": [
+      "text/x-org",
+      "text/org"
+    ],
+    "asf": [
+      "video/x-ms-asf",
+      "application/vnd.ms-asf"
+    ],
+    "yaml": [
+      "text/yaml",
+      "application/yaml"
+    ],
+    "yml": [
+      "text/yaml",
+      "application/yaml"
+    ],
+    "odb": [
+      "application/vnd.oasis.opendocument.database",
+      "application/vnd.oasis.opendocument.base"
+    ],
+    "pdb": [
+      "application/x-pilot",
+      "application/vnd.palm"
+    ],
+    "rar": [
+      "application/x-rar-compressed",
+      "application/vnd.rar"
+    ],
+    "texinfo": [
+      "application/x-texinfo",
+      "application/texinfo"
+    ],
+    "texi": [
+      "application/x-texinfo",
+      "application/texinfo"
+    ],
+    "aac": [
+      "audio/x-aac",
+      "audio/aac"
+    ],
+    "flac": [
+      "audio/x-flac",
+      "audio/flac"
+    ],
+    "mka": [
+      "audio/x-matroska",
+      "audio/matroska"
+    ],
+    "m4a": [
+      "audio/x-m4a",
+      "audio/mp4"
+    ],
+    "wav": [
+      "audio/x-wav",
+      "audio/wav"
+    ],
+    "mkv": [
+      "video/x-matroska",
+      "video/matroska"
+    ],
+    "bmp": [
+      "image/x-ms-bmp",
+      "image/bmp"
+    ],
+    "jpm": [
+      "video/jpm",
+      "image/jpm"
+    ],
+    "jpgm": [
+      "video/jpm",
+      "image/jpm"
+    ],
+    "ico": [
+      "image/x-icon",
+      "image/vnd.microsoft.icon"
+    ],
+    "pcx": [
+      "image/x-pcx",
+      "image/vnd.zbrush.pcx"
+    ],
+    "vcf": [
+      "text/x-vcard",
+      "text/vcard"
+    ]
+  },
+  "extension": {
+    "text/plain": [
+      "conf",
+      "txt"
+    ]
+  }
+}

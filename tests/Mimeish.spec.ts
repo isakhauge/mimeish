@@ -1,18 +1,40 @@
-import { describe, it, expect } from 'vitest'
-import { lookup } from '../src/Mimeish'
-import mime from 'mime.json'
+import { describe, expect, it } from 'vite-plus/test'
+import { lookup } from '../src/Mimeish.ts'
 
 describe('Lookup', () => {
-	it('should lookup mime type from extension', () => {
-		const ext = 'json'
-		const expected = mime[ext]
-		const actual = lookup.mime(`file.${ext}`)
-		expect(actual).toBe(expected)
-	})
-	it('should lookup extension from mime type', () => {
-		const mimeType = 'application/json'
-		const expected = 'json'
-		const actual = lookup.extension(mimeType)
-		expect(actual).toBe(expected)
-	})
+  it('should lookup mime type from extension', () => {
+    expect(lookup.mime('file.json')).toBe('application/json')
+  })
+
+  it('should lookup extension from mime type', () => {
+    expect(lookup.extension('application/json')).toBe('json')
+  })
+
+  it('should do what the README says', () => {
+    expect(lookup.mime('file.txt')).toBe('text/plain')
+    expect(lookup.extension('text/plain')).toBe('txt')
+  })
+
+  it('should return undefined when there is no extension', () => {
+    expect(lookup.mime('')).toBeUndefined()
+  })
+
+  // 0.0.5 answered with parts of Object.prototype here
+  it.each(['constructor', 'toString', '__proto__'])(
+    'should not know file.%s',
+    (name) => {
+      expect(lookup.mime(`file.${name}`)).toBeUndefined()
+      expect(lookup.extension(name)).toBeUndefined()
+    },
+  )
+
+  it('should not care about case', () => {
+    expect(lookup.mime('IMG_0001.JPG')).toBe('image/jpeg')
+    expect(lookup.extension('Application/JSON')).toBe('json')
+  })
+
+  it('should ignore the parameters of a mime type', () => {
+    expect(lookup.extension('application/json; charset=utf-8')).toBe('json')
+    expect(lookup.extension('application/json;charset=utf-8')).toBe('json')
+  })
 })
