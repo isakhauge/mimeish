@@ -1,0 +1,17 @@
+name: Release Mimeish
+
+on:
+  push:
+    tags:
+      - 'v*.*.*' # e.g. v1.2.3
+
+# Required for npm Trusted Publishing (OIDC)
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    uses: ./.github/workflows/bun-npm-publish.reusable.yml
+    with:
+      working-directory: .
