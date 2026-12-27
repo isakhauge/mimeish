@@ -1,21 +1,100 @@
-# mimeish
+<h1 align="center">Mimeish</h1>
 
-> Browser Compatible MIME Toolkit
+<p align="center">Get the MIME type of a file name, or the file extension of a MIME type. Made for the browser.</p>
 
-# Geting started
+<p align="center">
+  <a href="https://www.npmjs.com/package/mimeish"><img src="https://img.shields.io/npm/v/mimeish?label=npm" alt="npm version"></a>
+  <a href="https://github.com/isakhauge/mimeish/actions/workflows/ci.yml"><img src="https://github.com/isakhauge/mimeish/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green" alt="MIT license"></a>
+</p>
 
-## Lookup MIME type
+- **Complete.** It knows 1792 file extensions, and all 2397 types that [IANA](https://www.iana.org/assignments/media-types/) has registered.
+- **Current.** The data is from 23 December 2026. One command renews it.
+- **Light.** 15 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
+
+## Install
+
+```bash
+npm install mimeish
+```
+
+Or use it in a page without a build step:
+
+```html
+<script type="module">
+  import { lookup } from 'https://unpkg.com/mimeish'
+</script>
+```
+
+## Usage
+
+### File name to MIME type
 
 ```js
 import { lookup } from 'mimeish'
-const filePath = lookup('file.txt')
-lookup.mime('file.txt') // text/plain
+
+lookup.mime('file.txt') // 'text/plain'
+lookup.mime('photos/IMG_0001.JPG') // 'image/jpeg'
+lookup.mime('json') // 'application/json'
+lookup.mime('README') // undefined
 ```
 
-## Lookup extension
+### MIME type to file extension
 
 ```js
-import { lookup } from 'mimeish'
-const mimeType = 'text/plain'
-lookup.extension(mimeType) // txt
+lookup.extension('text/plain') // 'txt'
+lookup.extension('application/json; charset=utf-8') // 'json'
+lookup.extension('text/nope') // undefined
 ```
+
+The extension comes without a dot.
+
+### Every MIME type and its status
+
+Many types have no file extension. The full list is a separate file, so it costs nothing until you import it (15 kB gzipped).
+
+```js
+import { mediaTypes } from 'mimeish/registry'
+
+mediaTypes.has('application/dns-message') // true
+mediaTypes.get('application/javascript')
+// { registered: true, obsolete: true, replacedBy: 'text/javascript' }
+```
+
+| Field        | Meaning                                                           |
+| ------------ | ----------------------------------------------------------------- |
+| `registered` | IANA has the type in its registry. If not, only mime-db lists it. |
+| `obsolete`   | IANA marks the type as obsolete or deprecated.                    |
+| `replacedBy` | The type to use in place of an obsolete one, when IANA names one. |
+
+`mediaTypes` is a `Map`. Its keys are in lower case.
+
+## Good to know
+
+- Mimeish looks only at the name. It does not read the file, so do not use it to decide if an upload is safe.
+- It works in Chrome and Edge 87, Firefox 78, Safari 14 and later, and in Node. It is an ES module.
+
+## The data
+
+The data comes from the IANA registry and from [mime-db](https://github.com/jshttp/mime-db). [data/README.md](./data/README.md) tells how it is built and what happens when the two disagree. See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for the licenses.
+
+## Contributing
+
+You need [Bun](https://bun.sh).
+
+| Command                | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `bun install`          | Get the tools                                            |
+| `bun run test`         | Run the tests                                            |
+| `bun run check`        | Check format and lint                                    |
+| `bun run build`        | Build `dist` and check its size                          |
+| `bun run test:package` | Use the built package beside 0.0.5, in Node and browsers |
+| `bun run data:update`  | Get the newest MIME data                                 |
+
+`test:package` needs a browser: `bunx playwright install chromium`.
+
+A tag such as `v1.2.3` publishes to npm. The version in `package.json` must be the same.
+
+## License
+
+[MIT](./LICENSE) © Isak Hauge
