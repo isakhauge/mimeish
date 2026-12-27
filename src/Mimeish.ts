@@ -26,10 +26,12 @@ function load(): Map<string, string> {
 
 export const lookup = {
   mime(path: string): string | undefined {
-    return load().get(path.split('.').pop()!)
+    return load().get(path.split('.').pop()!.toLowerCase())
   },
   extension(mimeType: string): string | undefined {
     load()
-    return firsts.get(mimeType)
+    // "Text/HTML; charset=utf-8" is text/html. Not every caller has a type, and
+    // 0.0.5 did not throw on undefined
+    return firsts.get(String(mimeType).split(';')[0].trim().toLowerCase())
   },
 }

@@ -22,4 +22,14 @@ describe('Lookup', () => {
       expect(lookup.extension(name)).toBeUndefined()
     },
   )
+
+  it('should not care about case', () => {
+    expect(lookup.mime('IMG_0001.JPG')).toBe('image/jpeg')
+    expect(lookup.extension('Application/JSON')).toBe('json')
+  })
+
+  it('should ignore the parameters of a mime type', () => {
+    expect(lookup.extension('application/json; charset=utf-8')).toBe('json')
+    expect(lookup.extension('application/json;charset=utf-8')).toBe('json')
+  })
 })
