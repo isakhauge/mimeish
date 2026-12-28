@@ -1,4 +1,9 @@
-<h1 align="center">Mimeish</h1>
+<h1 align="center">
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/mimeish-logo-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/mimeish-logo-light.svg" width="240" alt="Mimeish">
+  </picture>
+</h1>
 
 <p align="center">Get the MIME type of a file name, or the file extension of a MIME type. Made for the browser.</p>
 
@@ -8,9 +13,32 @@
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green" alt="MIT license"></a>
 </p>
 
-- **Complete.** It knows almost 1800 file extensions, and every type that [IANA](https://www.iana.org/assignments/media-types/) has registered.
-- **Current.** The data comes straight from IANA and mime-db, and is checked for news every month. [sources.json](./data/sources.json) has the date.
-- **Light.** 15.5 kB gzipped, no dependencies, and nothing is unpacked before the first lookup.
+<p align="center">
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-lookup-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-lookup-light.svg" width="360" alt="Lookup: .jpg and image/jpeg. Both ways. From a file name to its MIME type. And back again.">
+  </picture>
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-coverage-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-coverage-light.svg" width="360" alt="Coverage: 1700+. Knows them all-ish. More than 1700 file extensions. Every type that IANA has registered.">
+  </picture>
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-light.svg" width="360" alt="Size: &lt;16 kB. Small, or smaller. Under 16 kB gzipped, no dependencies. Or about 300 types in under 4 kB.">
+  </picture>
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-dropped-files-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-dropped-files-light.svg" width="360" alt="Dropped files: image/*, .pdf. Same rule for drops. Your accept list, for dropped files too. It looks at the name and type only.">
+  </picture>
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-registry-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-registry-light.svg" width="360" alt="Registry: obsolete: true. Old types, marked. Every IANA type with its status. Import it only when you need it.">
+  </picture>
+  <picture>
+    <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-data-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-data-light.svg" width="360" alt="Data: IANA. Checked monthly. Straight from IANA and mime-db. A new look every month.">
+  </picture>
+</p>
 
 ## Install
 
@@ -115,11 +143,14 @@ mediaTypes.get('application/javascript')
 ## Good to know
 
 - Mimeish looks only at the name. It does not read the file, so do not use it to decide if an upload is safe.
+- It is 15.5 kB gzipped, has no dependencies, and unpacks nothing before the first lookup.
 - It works in Chrome and Edge 87, Firefox 78, Safari 14 and later, and in Node. It is an ES module.
 
 ## The data
 
-The data comes from the IANA registry and from [mime-db](https://github.com/jshttp/mime-db). [data/README.md](./data/README.md) tells how it is built and what happens when the two disagree. See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for the licenses.
+Mimeish knows almost 1800 file extensions, and every type that [IANA](https://www.iana.org/assignments/media-types/) has registered.
+
+The data comes straight from the IANA registry and from [mime-db](https://github.com/jshttp/mime-db), and is checked for news every month. [sources.json](./data/sources.json) has the date. [data/README.md](./data/README.md) tells how it is built and what happens when the two disagree. See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for the licenses.
 
 ## Contributing
 

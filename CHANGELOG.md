@@ -2,6 +2,12 @@
 
 All notable changes to Mimeish are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The README has a logo, and six cards that show what Mimeish does. The pictures are not in the npm package.
+
 ## [0.1.0] — 2026-12-27
 
 The MIME data is new, and comes straight from IANA and mime-db. Everything that 0.0.5 could answer still has an answer, but some answers are better ones. The two tables below have them all.
