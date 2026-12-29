@@ -2,7 +2,7 @@
 
 All notable changes to Mimeish are documented here.
 
-## [Unreleased]
+## [0.1.2] — 2026-12-29
 
 ### Changed
 
