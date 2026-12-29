@@ -8,9 +8,11 @@
 <p align="center">Get the MIME type of a file name, or the file extension of a MIME type. Made for the browser.</p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/mimeish"><img src="https://img.shields.io/npm/v/mimeish?label=npm" alt="npm version"></a>
-  <a href="https://github.com/isakhauge/mimeish/actions/workflows/ci.yml"><img src="https://github.com/isakhauge/mimeish/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green" alt="MIT license"></a>
+  <a href="https://www.npmjs.com/package/mimeish"><img src="https://img.shields.io/npm/v/mimeish?label=npm&style=plastic" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/mimeish"><img src="https://img.shields.io/npm/dw/mimeish?label=downloads&style=plastic" alt="npm downloads per week"></a>
+  <a href="https://bundlejs.com/?q=mimeish"><img src="https://img.shields.io/bundlejs/size/mimeish?label=gzipped&style=plastic" alt="bundle size, minified and gzipped"></a>
+  <a href="https://github.com/isakhauge/mimeish/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/isakhauge/mimeish/ci.yml?branch=main&label=CI&style=plastic" alt="CI status"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/isakhauge/mimeish?color=green&style=plastic" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -24,7 +26,7 @@
   </picture>
   <picture>
     <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-dark.svg" media="(prefers-color-scheme: dark)">
-    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-light.svg" width="360" alt="Size: &lt;16 kB. Small, or smaller. Under 16 kB gzipped, no dependencies. Or about 300 types in under 4 kB.">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-light.svg" width="360" alt="Size: ~16 kB. Small, or smaller. About 16 kB gzipped, no dependencies. Or about 300 types in under 4 kB.">
   </picture>
   <picture>
     <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-dropped-files-dark.svg" media="(prefers-color-scheme: dark)">

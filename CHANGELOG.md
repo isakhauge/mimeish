@@ -2,6 +2,13 @@
 
 All notable changes to Mimeish are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The tags at the top of the README have one look. Two new ones show the weekly downloads and the gzipped size.
+- The size card says about 16 kB, not under 16 kB. The size itself is the same as before.
+
 ## [0.1.1] — 2026-12-28
 
 ### Changed
