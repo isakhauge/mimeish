@@ -26,7 +26,7 @@
   </picture>
   <picture>
     <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-dark.svg" media="(prefers-color-scheme: dark)">
-    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-light.svg" width="360" alt="Size: &lt;16 kB. Small, or smaller. Under 16 kB gzipped, no dependencies. Or about 300 types in under 4 kB.">
+    <img src="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-size-light.svg" width="360" alt="Size: ~16 kB. Small, or smaller. About 16 kB gzipped, no dependencies. Or about 300 types in under 4 kB.">
   </picture>
   <picture>
     <source srcset="https://raw.githubusercontent.com/isakhauge/mimeish/main/assets/card-dropped-files-dark.svg" media="(prefers-color-scheme: dark)">
